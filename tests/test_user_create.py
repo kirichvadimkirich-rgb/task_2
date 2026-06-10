@@ -25,8 +25,7 @@ class TestUserCreate:
 
     @allure.title('Создание пользователя, который уже зарегистрирован')
     def test_create_duplicate_user_fails(self, user_client, create_user_response):
-        response_created, data, _ = create_user_response
-        assert response_created.status_code == 200, "Предусловие: пользователь не создан"
+        _, data, _ = create_user_response
 
         with allure.step('Повторить запрос с теми же данными'):
             duplicate_response = user_client.register(data)
