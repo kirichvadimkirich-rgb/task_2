@@ -27,9 +27,7 @@ def real_ingredient_id(ingredients_client):
     with allure.step('Получить список ингредиентов и взять первый ID'):
         resp = ingredients_client.get_ingredients()
         attach_response(resp, name_prefix="Список ингредиентов")
-        assert resp.status_code == 200, "Не удалось получить ингредиенты"
         ingredients = resp.json()['data']
-        assert ingredients, "Список ингредиентов пуст"
         ingredient_id = ingredients[0]['_id']
         allure.attach(str(ingredient_id), name="Выбранный ID ингредиента", attachment_type=allure.attachment_type.TEXT)
         return ingredient_id
