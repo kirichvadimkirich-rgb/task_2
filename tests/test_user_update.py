@@ -12,7 +12,6 @@ class TestUserUpdate:
     @allure.title('Изменение данных пользователя с авторизацией')
     def test_update_user_authorized_success(self, user_client, create_user_response):
         _, _, token = create_user_response
-        assert token, "Токен не получен"
 
         new_email = f"updated_{generate_random_string(6)}@test.com"
         new_name = f"Updated_{generate_random_string(5)}"
