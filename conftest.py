@@ -55,3 +55,16 @@ def create_user_response(user_client):
         with allure.step('Удалить созданного пользователя'):
             delete_resp = user_client.delete_user(token)
             attach_response(delete_resp, name_prefix="Удаление пользователя")
+
+
+@pytest.fixture
+def delete_user_on_teardown(user_client):
+    """Фикстура, которая удаляет пользователя по токену после теста."""
+    tokens = []
+    def register_token(token):
+        tokens.append(token)
+    yield register_token
+    for token in tokens:
+        if token:
+            with allure.step('Удалить пользователя (teardown)'):
+                user_client.delete_user(token)

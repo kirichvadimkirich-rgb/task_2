@@ -10,8 +10,18 @@ import pytest
 @allure.link(API_DOCS_URL, name='Ссылка на документацию API')
 class TestUserCreate:
     @allure.title('Успешное создание уникального пользователя')
-    def test_create_unique_user_success(self, create_user_response):
-        response, _, _ = create_user_response
+    def test_create_unique_user_success(self, user_client, delete_user_on_teardown):
+        with allure.step('Сгенерировать данные нового пользователя'):
+            data = generate_user_data()
+            attach_request_data(data, name='Данные пользователя')
+
+        with allure.step('Отправить POST-запрос на регистрацию'):
+            response = user_client.register(data)
+            attach_response(response, name_prefix="Регистрация")
+
+        with allure.step('Получить токен и регистрируем его для удаления после теста'):    
+            token = response.json().get('accessToken')
+            delete_user_on_teardown(token)
 
         with allure.step('Проверить код ответа: 200'):
             assert response.status_code == 200
